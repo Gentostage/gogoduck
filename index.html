@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal landing page for Stepan Minkin, developer and maker behind GoGoDuck."
+    />
+    <meta name="theme-color" content="#0d1021" />
+    <title>Stepan Minkin | GoGoDuck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">gogoduck.ru</p>
+          <h1 id="hero-title">Stepan Minkin</h1>
+          <p class="subtitle">Developer building small, useful things on the internet.</p>
+          <p class="intro">
+            I am focusing on my own projects: practical tools, clean interfaces, and experiments
+            that are fun enough to ship.
+          </p>
+          <div class="hero-actions" aria-label="Profile links">
+            <a class="button primary" href="https://github.com/Gentostage" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a class="button" href="https://t.me/sweybwery" target="_blank" rel="noreferrer">
+              Telegram
+            </a>
+          </div>
+        </div>
+
+        <div class="duck-card" aria-label="Pixel duck mascot">
+          <img
+            class="duck-sprite"
+            src="./assets/duck-pack/duck_idle.gif"
+            alt="Animated pixel duck"
+            width="32"
+            height="32"
+          />
+          <p>Go Go Duck</p>
+        </div>
+      </section>
+
+      <section class="grid-section" aria-label="Personal details">
+        <article class="panel about-panel">
+          <span class="panel-tag">About</span>
+          <h2>Independent developer mode.</h2>
+          <p>
+            I like building products from first sketch to working release. Right now I am exploring
+            ideas, shaping pet projects, and keeping the stack lean enough to move fast.
+          </p>
+        </article>
+
+        <article class="panel stack-panel">
+          <span class="panel-tag">Stack</span>
+          <ul class="chips" aria-label="Technology interests">
+            <li>Frontend</li>
+            <li>Backend</li>
+            <li>Automation</li>
+            <li>Dev Tools</li>
+            <li>Product UX</li>
+          </ul>
+        </article>
+
+        <article class="panel projects-panel">
+          <span class="panel-tag">Portfolio</span>
+          <h2>Projects are loading...</h2>
+          <p>
+            This place will collect shipped experiments, useful tools, and the projects that survive
+            beyond a weekend prototype.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const duckCard = document.querySelector(".duck-card");
+      const duckSprite = document.querySelector(".duck-sprite");
+
+      if (duckCard && duckSprite) {
+        let jumpTimer;
+        let isPointerInside = false;
+        const idleSrc = "./assets/duck-pack/duck_idle.gif";
+        const runSrc = "./assets/duck-pack/duck_run_back.gif";
+        const jumpSrc = "./assets/duck-pack/duck_jump.gif";
+
+        const setSprite = (src) => {
+          if (duckSprite.getAttribute("src") !== src) {
+            duckSprite.setAttribute("src", src);
+          }
+        };
+
+        const startRun = () => {
+          isPointerInside = true;
+          if (!duckCard.classList.contains("is-jumping")) {
+            duckCard.classList.add("is-running");
+            setSprite(runSrc);
+          }
+        };
+
+        const stopRun = () => {
+          isPointerInside = false;
+          duckCard.classList.remove("is-running");
+          if (!duckCard.classList.contains("is-jumping")) {
+            setSprite(idleSrc);
+          }
+        };
+
+        const jump = () => {
+          clearTimeout(jumpTimer);
+          duckCard.classList.remove("is-running");
+          duckCard.classList.add("is-jumping");
+          duckSprite.removeAttribute("src");
+
+          requestAnimationFrame(() => {
+            setSprite(jumpSrc);
+          });
+
+          jumpTimer = window.setTimeout(() => {
+            duckCard.classList.remove("is-jumping");
+            if (isPointerInside) {
+              duckCard.classList.add("is-running");
+              setSprite(runSrc);
+            } else {
+              setSprite(idleSrc);
+            }
+          }, 1000);
+        };
+
+        [idleSrc, runSrc, jumpSrc].forEach((src) => {
+          const image = new Image();
+          image.src = src;
+        });
+
+        duckCard.addEventListener("pointerenter", startRun);
+        duckCard.addEventListener("pointerleave", stopRun);
+        duckCard.addEventListener("click", jump);
+      }
+    </script>
+  </body>
+</html>
