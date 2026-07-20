@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Personal landing page for Stepan Minkin, developer and maker behind GoGoDuck."
+      content="Portfolio of Stepan Minkin, an independent developer building useful tools and thoughtful interfaces."
     />
-    <meta name="theme-color" content="#0d1021" />
+    <meta name="theme-color" content="#0b0e1a" />
     <title>Stepan Minkin | GoGoDuck</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,49 +19,92 @@
   </head>
   <body>
     <main class="page-shell">
-      <section class="hero" aria-labelledby="hero-title">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-mark" href="#top">gogoduck.ru</a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">gogoduck.ru</p>
+          <p class="eyebrow">Developer &amp; maker</p>
           <h1 id="hero-title">Stepan Minkin</h1>
-          <p class="subtitle">Developer building small, useful things on the internet.</p>
+          <p class="subtitle">Small, useful products with thoughtful interfaces.</p>
           <p class="intro">
-            I am focusing on my own projects: practical tools, clean interfaces, and experiments
-            that are fun enough to ship.
+            I build practical tools, clean interfaces, and experiments that are fun enough to
+            ship.
           </p>
           <div class="hero-actions" aria-label="Profile links">
-            <a class="button primary" href="https://github.com/Gentostage" target="_blank" rel="noreferrer">
+            <a
+              class="button primary"
+              href="https://github.com/Gentostage"
+              target="_blank"
+              rel="noreferrer"
+            >
               GitHub
             </a>
-            <a class="button" href="https://t.me/sweybwery" target="_blank" rel="noreferrer">
+            <a
+              class="button"
+              href="https://t.me/sweybwery"
+              target="_blank"
+              rel="noreferrer"
+            >
               Telegram
             </a>
           </div>
         </div>
 
-        <div class="duck-card" aria-label="Pixel duck mascot">
+        <button class="duck-card" type="button" aria-label="Make the pixel duck jump">
           <img
             class="duck-sprite"
             src="./assets/duck-pack/duck_idle.gif"
-            alt="Animated pixel duck"
+            alt=""
             width="32"
             height="32"
           />
-          <p>Go Go Duck</p>
-        </div>
+          <span>Go Go Duck</span>
+        </button>
       </section>
 
-      <section class="grid-section" aria-label="Personal details">
-        <article class="panel about-panel">
-          <span class="panel-tag">About</span>
+      <section class="work-section" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="section-index">01 / Selected work</p>
+          <h2 id="work-title">Something useful,<br />finally shipped.</h2>
+        </div>
+
+        <article class="project-card">
+          <div class="project-copy">
+            <p class="panel-tag">Featured project · 01</p>
+            <h2>Vigit</h2>
+            <p>Review AI-agent changes across Git worktrees without leaving Neovim.</p>
+          </div>
+          <a
+            class="project-link"
+            href="https://github.com/Gentostage/vigit"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View on GitHub
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </section>
+
+      <section class="details-grid" id="about" aria-label="About Stepan">
+        <article class="info-block">
+          <p class="panel-tag">About</p>
           <h2>Independent developer mode.</h2>
           <p>
-            I like building products from first sketch to working release. Right now I am exploring
-            ideas, shaping pet projects, and keeping the stack lean enough to move fast.
+            I like building products from the first sketch to a working release, keeping the stack
+            lean enough to move fast.
           </p>
         </article>
 
-        <article class="panel stack-panel">
-          <span class="panel-tag">Stack</span>
+        <article class="info-block">
+          <p class="panel-tag">Stack</p>
           <ul class="chips" aria-label="Technology interests">
             <li>Frontend</li>
             <li>Backend</li>
@@ -70,16 +113,15 @@
             <li>Product UX</li>
           </ul>
         </article>
-
-        <article class="panel projects-panel">
-          <span class="panel-tag">Portfolio</span>
-          <h2>Projects are loading...</h2>
-          <p>
-            This place will collect shipped experiments, useful tools, and the projects that survive
-            beyond a weekend prototype.
-          </p>
-        </article>
       </section>
+
+      <footer class="site-footer" id="contact">
+        <p>Have an idea worth shipping?</p>
+        <div class="footer-links">
+          <a href="https://github.com/Gentostage" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://t.me/sweybwery" target="_blank" rel="noreferrer">Telegram ↗</a>
+        </div>
+      </footer>
     </main>
 
     <script>
