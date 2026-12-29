@@ -30,11 +30,12 @@ test("navigation targets exist exactly once", () => {
   }
 });
 
-test("both projects and profile links open safely", () => {
+test("project and profile links open safely", () => {
   const links = html.match(/<a\b[^>]*href="https:[^>]+>/g);
   for (const url of [
     "https://sentio.ink/",
     "https://github.com/Gentostage/vigit",
+    "https://gentostage.github.io/noteai/",
     "https://github.com/Gentostage",
     "https://t.me/sweybwery",
   ]) {
@@ -49,6 +50,7 @@ test("both projects and profile links open safely", () => {
   }
   assert.match(html, /<h3>\s*Sentio\s*<\/h3>/);
   assert.match(html, /<h3>\s*Vigit\s*<\/h3>/);
+  assert.match(html, /<h3>\s*NoteAI\s*<\/h3>/);
   assert.match(html, /Review AI-agent changes across Git worktrees without leaving Neovim\./);
 });
 

@@ -54,6 +54,16 @@
       sentio_note: "With he / she / it in the Present Simple, the negative uses does not.",
       sentio_example: "Sentence feedback",
       vigit_example: "Git changes",
+      noteai_tag: "Project · 03",
+      noteai:
+        "Send a chat message to add a note, update a table or set a reminder. NoteAI stores your records on your computer.",
+      noteai_example: "Workout log",
+      noteai_message: "“I did 32 push-ups today”",
+      exercise: "Exercise",
+      yesterday: "Yesterday",
+      today: "Today",
+      pushups: "Push-ups",
+      open_noteai: "Open NoteAI",
       reach: "The quickest way to reach me is Telegram.",
     },
     ru: {
@@ -110,6 +120,16 @@
       sentio_note: "С he / she / it в Present Simple отрицание строится через does not.",
       sentio_example: "Разбор предложения",
       vigit_example: "Изменения в Git",
+      noteai_tag: "Проект · 03",
+      noteai:
+        "Пишете в чат, а NoteAI ведёт заметки, заполняет таблицы и ставит напоминания. Записи хранятся на вашем компьютере.",
+      noteai_example: "Дневник тренировок",
+      noteai_message: "«Сегодня отжался 32 раза»",
+      exercise: "Упражнение",
+      yesterday: "Вчера",
+      today: "Сегодня",
+      pushups: "Отжимания",
+      open_noteai: "Открыть NoteAI",
       reach: "Быстрее всего со мной связаться в Telegram.",
     },
   };

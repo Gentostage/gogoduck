@@ -635,6 +635,29 @@ canvas {
   --tint: #754d9d38;
 }
 
+.noteai {
+  --accent: var(--orange);
+  --tint: #a64e3738;
+}
+
+@media (min-width: 841px) {
+  .noteai {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8%;
+    justify-items: start;
+  }
+  .noteai .example {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin-block: auto;
+  }
+  .noteai .project__link {
+    margin-top: 0;
+  }
+}
+
 .project:has(a:hover, a:focus-visible) {
   border-color: var(--accent);
 }
@@ -694,7 +717,8 @@ canvas {
     -20px 0 #393d5a;
 }
 
-.fix {
+.fix,
+.example__message {
   font: 600 clamp(1.05rem, 1.65vw, 1.5rem)/1.45 var(--body);
   letter-spacing: -0.02em;
 }
@@ -750,6 +774,33 @@ canvas {
 }
 .diff :is(.removed, .added) i {
   color: inherit;
+}
+
+.workout {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: right;
+}
+.workout th {
+  text-align: inherit;
+  font-weight: 500;
+}
+.workout th:first-child {
+  text-align: left;
+}
+.workout thead th {
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.workout tbody :is(th, td) {
+  padding-top: 6px;
+}
+.workout td:last-child {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 /* Обо мне и контакты */
@@ -1056,7 +1107,8 @@ canvas {
   .example {
     min-height: auto;
   }
-  .fix {
+  .fix,
+  .example__message {
     font-size: 1.25rem;
   }
   .contact {
@@ -1160,7 +1212,8 @@ canvas {
   .example__caption {
     font-size: 0.95rem;
   }
-  .fix {
+  .fix,
+  .example__message {
     font-size: 1.05rem;
   }
   .diff {
