@@ -717,8 +717,7 @@ canvas {
     -20px 0 #393d5a;
 }
 
-.fix,
-.example__message {
+.fix {
   font: 600 clamp(1.05rem, 1.65vw, 1.5rem)/1.45 var(--body);
   letter-spacing: -0.02em;
 }
@@ -776,31 +775,19 @@ canvas {
   color: inherit;
 }
 
-.workout {
-  width: 100%;
-  margin-top: 16px;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-  text-align: right;
+.prompts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 18px;
+  margin: 18px 0 0;
+  font-size: 0.94rem;
 }
-.workout th {
-  text-align: inherit;
-  font-weight: 500;
-}
-.workout th:first-child {
-  text-align: left;
-}
-.workout thead th {
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-.workout tbody :is(th, td) {
-  padding-top: 6px;
-}
-.workout td:last-child {
+.prompts dt {
   color: var(--accent);
-  font-weight: 700;
+  font-weight: 600;
+}
+.prompts dd {
+  margin: 0;
 }
 
 /* Обо мне и контакты */
@@ -1107,8 +1094,7 @@ canvas {
   .example {
     min-height: auto;
   }
-  .fix,
-  .example__message {
+  .fix {
     font-size: 1.25rem;
   }
   .contact {
@@ -1212,9 +1198,15 @@ canvas {
   .example__caption {
     font-size: 0.95rem;
   }
-  .fix,
-  .example__message {
+  .fix {
     font-size: 1.05rem;
+  }
+  .prompts {
+    display: block;
+    margin-top: 0;
+  }
+  .prompts dt {
+    margin-top: 12px;
   }
   .diff {
     font-size: 0.85rem;
